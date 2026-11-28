@@ -1,0 +1,48 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules
+
+# Build outputs
+dist
+dist-ssr
+dist-before-autosync
+*.local
+
+# Android / Capacitor build outputs
+android/build/
+android/app/build/
+android/.gradle/
+android/.android-build/
+android/capacitor-android/build/
+
+# Release artifacts
+*.apk
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Secrets
+GITHUB_TOKEN.txt
+
+# Scaffolding metadata
+template-info.md
+
+# Test-run exports (keep screenshots)
+artifacts/workflow-*
+!artifacts/workflow-*.png
