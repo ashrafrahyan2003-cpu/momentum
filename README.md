@@ -102,4 +102,4 @@ This app was built with AI coding tools (Kimi) under my direction: I specified t
 
 ## License
 
-MIT
+[MIT](LICENSE)
