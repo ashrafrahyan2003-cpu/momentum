@@ -172,7 +172,12 @@ try {
     await page.getByRole('button', { name: 'Calendar', exact: true }).first().click()
     const source = page.locator('.week-event').filter({ hasText: 'Test recurring review' })
     assert.equal(await source.evaluate(element => element.draggable), true)
-    const target = page.locator('.week-day').nth(2)
+    // Week columns start Monday (seeded weekStartsOn: 1), so a fixed column
+    // index lands on today's own column one weekday per week (nth(2) = every
+    // Wednesday) and the move assertion below fails. Drag three columns away
+    // from today's column instead — always a different day in the same week.
+    const todayColumn = (new Date().getDay() + 6) % 7
+    const target = page.locator('.week-day').nth((todayColumn + 3) % 7)
     const dataTransfer = await page.evaluateHandle(() => new DataTransfer())
     await source.dispatchEvent('dragstart', { dataTransfer })
     await target.dispatchEvent('dragover', { dataTransfer })
